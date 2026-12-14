@@ -40,7 +40,7 @@ export function CopyEmail({ email }: { email: string }) {
         </svg>
       </button>
       <p className={`toast${status === "idle" ? "" : " on"}`} role="status" aria-live="polite">
-        {status === "copied" && `E-postadressen ${email} er kopiert`}
+        {status === "copied" && "E-postadressen er kopiert"}
         {status === "failed" && "Adressen er merket. Trykk Ctrl+C eller ⌘+C"}
       </p>
     </>
