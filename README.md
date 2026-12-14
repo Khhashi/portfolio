@@ -5,7 +5,7 @@
 [![CI](https://github.com/Khhashi/portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Khhashi/portfolio/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Khhashi/portfolio/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Khhashi/portfolio/actions/workflows/codeql.yml)
 [![Pages](https://github.com/Khhashi/portfolio/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Khhashi/portfolio/actions/workflows/pages.yml)
-[![Lisens: MIT](https://img.shields.io/badge/Lisens-MIT-111633)](LICENSE)
+[![Lisens: MIT](https://img.shields.io/badge/Lisens-MIT-e8795d)](LICENSE)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -14,7 +14,7 @@
 
 Porteføljen til Khalid Hashi, fullstack-utvikler i Oslo. Siden viser prosjektene mine med opptak på stor skjerm og mobil, tall fra GitHub, litt om meg og hvordan du kan ta kontakt. Den er laget med Next.js, React og TypeScript, og ligger på GitHub Pages.
 
-**[Se siden ↗](https://khhashi.github.io/portfolio/)** | **[Arkitektur](docs/ARCHITECTURE.md)** | **[Sikkerhet](SECURITY.md)** | **[Bidra](CONTRIBUTING.md)**
+**[Live demo ↗](https://khhashi.github.io/portfolio/)** | **[Last ned CV](https://khhashi.github.io/portfolio/cv/khalid-hashi-cv.pdf)** | **[Arkitektur](docs/ARCHITECTURE.md)** | **[Sikkerhet](SECURITY.md)** | **[Bidra](CONTRIBUTING.md)**
 
 ## Se siden
 
@@ -24,7 +24,7 @@ Forhåndsvisningene viser siden på stor skjerm og mobil. Klikk på et bilde for
   <tr><th width="50%">Nett</th><th width="50%">Mobil</th></tr>
   <tr>
     <td align="center"><a href="docs/media/visning-nett.mp4"><img src="docs/media/visning-nett-preview.gif" alt="Porteføljen på stor skjerm. Klikk for hele videoen." width="100%" /></a></td>
-    <td align="center"><a href="docs/media/visning-mobil.mp4"><img src="docs/media/visning-mobil-preview.gif" alt="Porteføljen på mobil. Klikk for hele videoen." width="200" /></a></td>
+    <td align="center"><a href="docs/media/visning-mobil.mp4"><img src="docs/media/visning-mobil-preview.gif" alt="Porteføljen på mobil. Klikk for hele videoen." width="240" /></a></td>
   </tr>
 </table>
 
@@ -41,8 +41,10 @@ Forhåndsvisningene viser siden på stor skjerm og mobil. Klikk på et bilde for
 - Videoene finnes som WebM og MP4, så de spilles i alle nettlesere.
 
 **Om meg og kontakt**
-- Utdanning, verktøy og et bilde som spinner.
-- Knapp som kopierer e-postadressen, også i nettlesere uten Clipboard API.
+- Utdanning, verktøy og en kort presentasjon.
+- E-postknapp som åpner Gmail med adressen utfylt, med egen knapp for å kopiere adressen.
+- Knapp for å laste ned CV-en som PDF.
+- Prosjektkarusell med kort i samme størrelse. Bla med piler, punkter eller sveip på mobil.
 - Klokka i Oslo nederst på siden.
 
 **For alle**
