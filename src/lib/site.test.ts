@@ -34,6 +34,10 @@ describe("isSafeExternal", () => {
     expect(isSafeExternal(site.github)).toBe(true);
   });
 
+  it("avviser http uten kryptering", () => {
+    expect(isSafeExternal("http://example.com")).toBe(false);
+  });
+
   it("avviser javascript: og ugyldige lenker", () => {
     expect(isSafeExternal("javascript:alert(1)")).toBe(false);
     expect(isSafeExternal("ikke en lenke")).toBe(false);

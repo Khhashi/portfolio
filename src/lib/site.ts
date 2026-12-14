@@ -20,11 +20,10 @@ export function mailto(email: string, subject?: string): string {
   return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
 }
 
-/** Sjekker at en lenke går til et nettsted, så vi aldri setter inn javascript:-lenker. */
+/** Sjekker at en lenke går til et nettsted over https, så vi aldri setter inn javascript:-lenker. */
 export function isSafeExternal(url: string): boolean {
   try {
-    const { protocol } = new URL(url);
-    return protocol === "https:" || protocol === "http:";
+    return new URL(url).protocol === "https:";
   } catch {
     return false;
   }
