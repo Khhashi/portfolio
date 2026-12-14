@@ -21,6 +21,16 @@ export function mailto(email: string, subject?: string): string {
 }
 
 /** Sjekker at en lenke går til et nettsted over https, så vi aldri setter inn javascript:-lenker. */
+/** Åpner Gmail med mottaker og valgfritt emne utfylt. */
+export function gmailComposeUrl(email: string, subject?: string): string {
+  const url = new URL("https://mail.google.com/mail/");
+  url.searchParams.set("view", "cm");
+  url.searchParams.set("fs", "1");
+  url.searchParams.set("to", email);
+  if (subject) url.searchParams.set("su", subject);
+  return url.toString();
+}
+
 export function isSafeExternal(url: string): boolean {
   try {
     return new URL(url).protocol === "https:";
