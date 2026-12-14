@@ -28,3 +28,12 @@ export function isSafeExternal(url: string): boolean {
     return false;
   }
 }
+
+/** WebM (mindre fil) først og MP4 som reserve, for nettlesere som ikke spiller den ene. */
+export function videoSources(src: string): { src: string; type: string }[] {
+  if (!src.endsWith(".mp4")) return [{ src, type: "video/webm" }];
+  return [
+    { src: src.replace(/\.mp4$/, ".webm"), type: "video/webm" },
+    { src, type: "video/mp4" },
+  ];
+}
