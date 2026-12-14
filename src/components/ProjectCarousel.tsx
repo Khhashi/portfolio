@@ -1,53 +1,136 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "@/content/projects";
 import { asset } from "@/lib/site";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ExternalLink } from "./ExternalLink";
 import "./ProjectCarousel.css";
 
+type CarouselProject = (typeof projects)[number];
+type Direction = "next" | "previous";
+
+function ProjectCard({ project, className }: { project: CarouselProject; className: string }) {
+  const image = project.preview.poster ?? project.preview.image ?? project.logo;
+
+  return (
+    <article className={"project-carousel-card " + className}>
+      <div className="project-carousel-image">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static project preview */}
+        <img src={asset(image)} alt={"Forhåndsvisning av " + project.name} />
+        <span>{project.kind}</span>
+      </div>
+      <div className="project-carousel-copy">
+        <div className="project-carousel-title">
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static project logo */}
+          <img src={asset(project.logo)} alt="" width={48} height={48} />
+          <h4>{project.name}</h4>
+        </div>
+        <p>{project.description}</p>
+        <div className="project-carousel-tech" aria-label="Teknologier">
+          {project.tech.slice(0, 3).map((technology) => <span key={technology}>{technology}</span>)}
+        </div>
+        <div className="project-carousel-links">
+          <ExternalLink className="btn" href={project.demo.href}>{project.demo.label} ↗</ExternalLink>
+          <ExternalLink className="btn btn-outline" href={project.code.href}>{project.code.label}</ExternalLink>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function ProjectCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState<Direction | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const touchStart = useRef<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const active = projects[activeIndex];
+  const activeIndexRef = useRef(0);
+  const transitionInProgress = useRef(false);
+  const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.15 });
+      if (!entry) return;
+      if (entry.isIntersecting) setIsVisible(true);
+      setIsInView(entry.isIntersecting);
+    }, { threshold: 0.2 });
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
-  function move(direction: -1 | 1) {
-    setActiveIndex((current) => (current + direction + projects.length) % projects.length);
+  useEffect(() => () => {
+    if (transitionTimeout.current) clearTimeout(transitionTimeout.current);
+  }, []);
+
+  const goTo = useCallback((nextIndex: number, nextDirection: Direction) => {
+    if (transitionInProgress.current || nextIndex === activeIndexRef.current) return;
+
+    const fromIndex = activeIndexRef.current;
+    activeIndexRef.current = nextIndex;
+    setActiveIndex(nextIndex);
+
+    if (prefersReducedMotion) return;
+
+    transitionInProgress.current = true;
+    setPreviousIndex(fromIndex);
+    setDirection(nextDirection);
+    transitionTimeout.current = setTimeout(() => {
+      setPreviousIndex(null);
+      setDirection(null);
+      transitionInProgress.current = false;
+      transitionTimeout.current = null;
+    }, 700);
+  }, [prefersReducedMotion]);
+
+  const move = useCallback((step: -1 | 1) => {
+    const nextIndex = (activeIndexRef.current + step + projects.length) % projects.length;
+    goTo(nextIndex, step === 1 ? "next" : "previous");
+  }, [goTo]);
+
+  useEffect(() => {
+    if (!isVisible || !isInView || isPaused || prefersReducedMotion || projects.length < 2) return;
+
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") move(1);
+    }, 5500);
+    return () => window.clearInterval(interval);
+  }, [isInView, isPaused, isVisible, move, prefersReducedMotion]);
+
+  function selectProject(index: number) {
+    goTo(index, index > activeIndexRef.current ? "next" : "previous");
   }
 
-  const image = active.preview.poster ?? active.preview.image ?? active.logo;
+  const outgoingClass = direction === "next" ? "is-outgoing-left" : "is-outgoing-right";
+  const incomingClass = direction === "next" ? "is-incoming-right" : "is-incoming-left";
 
   return (
     <section className={"project-carousel" + (isVisible ? " is-visible" : "")} aria-label="Prosjekter" ref={sectionRef}>
       <div className="project-carousel-heading">
-        <div>
-          <p className="project-carousel-eyebrow">Et lite utvalg</p>
-          <h3>Noe jeg har laget</h3>
-        </div>
         <div className="project-carousel-controls" aria-label="Bla mellom prosjektene">
           <button type="button" onClick={() => move(-1)} aria-label="Forrige prosjekt">←</button>
           <span>{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
           <button type="button" onClick={() => move(1)} aria-label="Neste prosjekt">→</button>
+          <button
+            type="button"
+            className="project-carousel-pause"
+            onClick={() => setIsPaused((paused) => !paused)}
+            aria-label={isPaused ? "Start automatisk avspilling" : "Sett automatisk avspilling på pause"}
+            aria-pressed={isPaused}
+          >
+            {isPaused ? "▶" : "Ⅱ"}
+          </button>
         </div>
       </div>
       <div
         className="project-carousel-stage"
-        aria-live="polite"
+        aria-live={isPaused || prefersReducedMotion ? "polite" : "off"}
         onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }}
         onTouchEnd={(event) => {
           if (touchStart.current === null) return;
@@ -56,28 +139,12 @@ export function ProjectCarousel() {
           touchStart.current = null;
         }}
       >
-        <article className="project-carousel-card" key={active.slug}>
-          <div className="project-carousel-image">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static project preview */}
-            <img src={asset(image)} alt={"Forhåndsvisning av " + active.name} />
-            <span>{active.kind}</span>
-          </div>
-          <div className="project-carousel-copy">
-            <div className="project-carousel-title">
-              {/* eslint-disable-next-line @next/next/no-img-element -- small static project logo */}
-              <img src={asset(active.logo)} alt="" width={48} height={48} />
-              <h4>{active.name}</h4>
-            </div>
-            <p>{active.description}</p>
-            <div className="project-carousel-tech" aria-label="Teknologier">
-              {active.tech.slice(0, 3).map((technology) => <span key={technology}>{technology}</span>)}
-            </div>
-            <div className="project-carousel-links">
-              <ExternalLink className="btn" href={active.demo.href}>{active.demo.label} ↗</ExternalLink>
-              <ExternalLink className="btn btn-outline" href={active.code.href}>{active.code.label}</ExternalLink>
-            </div>
-          </div>
-        </article>
+        <div className={"project-carousel-track" + (direction ? " is-transitioning" : "")}>
+          {previousIndex !== null && direction && (
+            <ProjectCard project={projects[previousIndex]} className={outgoingClass} />
+          )}
+          <ProjectCard project={projects[activeIndex]} className={direction ? incomingClass : "is-current"} />
+        </div>
       </div>
       <div className="project-carousel-dots" aria-label="Velg prosjekt">
         {projects.map((project, index) => (
@@ -87,7 +154,7 @@ export function ProjectCarousel() {
             className={index === activeIndex ? "active" : ""}
             aria-label={"Vis " + project.name}
             aria-current={index === activeIndex ? "true" : undefined}
-            onClick={() => setActiveIndex(index)}
+            onClick={() => selectProject(index)}
           />
         ))}
       </div>

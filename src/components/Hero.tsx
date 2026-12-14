@@ -19,8 +19,7 @@ export function Hero() {
             å bruke.
           </h1>
           <p className="lead fade">
-            Fullstack-utvikler i Oslo. Jeg lager nettsider med React, Next.js, TypeScript og .NET, med tester, sikkerhet og
-            universell utforming fra første commit.
+            Fullstack-utvikler i Oslo. Jeg lager brukervennlige løsninger.
           </p>
           <div className="actions fade">
             <a className="btn" href="#prosjekter">Se prosjektene <span aria-hidden="true">↓</span></a>
