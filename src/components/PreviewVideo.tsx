@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { asset } from "@/lib/site";
+import { asset, videoSources } from "@/lib/site";
 
 type Props = { src: string; poster?: string; label: string };
 
@@ -27,13 +27,16 @@ export function PreviewVideo({ src, poster, label }: Props) {
   return (
     <video
       ref={ref}
-      src={asset(src)}
       poster={poster ? asset(poster) : undefined}
       muted
       loop
       playsInline
       preload="metadata"
       aria-label={label}
-    />
+    >
+      {videoSources(src).map((s) => (
+        <source key={s.src} src={asset(s.src)} type={s.type} />
+      ))}
+    </video>
   );
 }

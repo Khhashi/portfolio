@@ -33,3 +33,14 @@ describe("prosjektene", () => {
     }
   });
 });
+
+describe("videoene", () => {
+  it("finnes både som WebM og MP4", () => {
+    for (const p of projects) {
+      for (const video of [p.preview.desktop, p.preview.phone].filter(Boolean) as string[]) {
+        expect(exists(video), video).toBe(true);
+        expect(exists(video.replace(/\.mp4$/, ".webm")), video).toBe(true);
+      }
+    }
+  });
+});

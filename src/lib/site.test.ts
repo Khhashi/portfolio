@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asset, isSafeExternal, mailto, site } from "./site";
+import { asset, isSafeExternal, mailto, site, videoSources } from "./site";
 
 describe("asset", () => {
   it("legger til basePath foran filer", () => {
@@ -41,5 +41,14 @@ describe("isSafeExternal", () => {
   it("avviser javascript: og ugyldige lenker", () => {
     expect(isSafeExternal("javascript:alert(1)")).toBe(false);
     expect(isSafeExternal("ikke en lenke")).toBe(false);
+  });
+});
+
+describe("videoSources", () => {
+  it("gir WebM først og MP4 som reserve", () => {
+    expect(videoSources("/vid/a.mp4")).toEqual([
+      { src: "/vid/a.webm", type: "video/webm" },
+      { src: "/vid/a.mp4", type: "video/mp4" },
+    ]);
   });
 });
