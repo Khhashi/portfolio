@@ -62,12 +62,21 @@ test.describe("porteføljen", () => {
   });
 });
 
+test("introen teller til 100 og forsvinner", async ({ page }) => {
+  await page.goto("/");
+  const intro = page.locator(".intro");
+  await expect(intro).toBeVisible();
+  await expect(intro).toContainText("100");
+  await expect(intro).toHaveCount(0, { timeout: 5000 });
+});
+
 test.describe("med redusert bevegelse", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("viser alt innhold uten å gli inn", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".reveal")).toHaveCount(0);
+    await expect(page.locator(".intro")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Litt om meg" })).toBeAttached();
   });
 });

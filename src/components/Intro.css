@@ -1,0 +1,8 @@
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--color-ink); color: #fff; clip-path: inset(0 0 0 0); transition: clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1); }
+.intro.out { clip-path: inset(0 0 100% 0); }
+.intro div { display: flex; align-items: baseline; gap: 0.2em; font: 800 clamp(56px, 10vw, 120px)/1 var(--font-display); }
+.intro b { color: var(--color-coral); }
+.intro small { min-width: 3ch; font: 600 16px var(--font-sans); opacity: 0.6; font-variant-numeric: tabular-nums; }
+/* Uten JavaScript eller med redusert bevegelse skal introen aldri skjule siden. */
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+@media (scripting: none) { .intro { display: none; } }
