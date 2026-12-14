@@ -2,7 +2,7 @@
 .open { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--color-card); font-weight: 600; font-size: 14px; }
 .open i { width: 9px; height: 9px; border-radius: 50%; background: #2fbf63; }
 .contact h2 { font-size: clamp(44px, 8vw, 104px); margin: 20px 0 32px; max-width: 11em; }
-.contact h2 span { color: var(--color-coral); }
+.contact h2 span { color: var(--color-coral-text); }
 .copy-email { gap: 12px; font: inherit; font-weight: 600; cursor: pointer; }
 .copy-email svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--color-ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; opacity: 0; transition: 0.3s; z-index: 60; pointer-events: none; margin: 0; }

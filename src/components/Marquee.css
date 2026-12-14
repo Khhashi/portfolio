@@ -1,4 +1,6 @@
-.marquee { background: var(--color-coral); color: var(--color-ink); overflow: hidden; padding: 18px 0; border-block: 2px solid var(--color-ink); transform: rotate(-1.2deg); margin: -14px -2vw 0; position: relative; z-index: 2; }
+/* Båndet er skrått og bredere enn skjermen. Rammen klipper det, så siden ikke ruller sidelengs. */
+.marquee-clip { overflow: hidden; padding: 24px 0; margin: -38px 0 -24px; position: relative; z-index: 2; }
+.marquee { background: var(--color-coral); color: var(--color-ink); overflow: hidden; padding: 18px 0; border-block: 2px solid var(--color-ink); transform: rotate(-1.2deg); margin: 0 -2vw; }
 .marquee > div { display: flex; width: max-content; animation: marquee 32s linear infinite; }
 .marquee:hover > div { animation-play-state: paused; }
 .marquee > div > span { display: flex; }

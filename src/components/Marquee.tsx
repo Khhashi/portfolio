@@ -14,10 +14,12 @@ export function Marquee() {
     </span>
   );
   return (
-    <div className="marquee" role="region" aria-label="Teknologier jeg bruker">
-      <div>
-        {row(false)}
-        {row(true)}
+    <div className="marquee-clip">
+      <div className="marquee" role="region" aria-label="Teknologier jeg bruker">
+        <div>
+          {row(false)}
+          {row(true)}
+        </div>
       </div>
     </div>
   );
