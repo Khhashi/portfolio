@@ -12,12 +12,14 @@ export function Contact() {
         <span className="open"><i aria-hidden="true" />Åpen for jobb</span>
         <h2 id="kontakt-tittel">La oss lage noe <span>sammen.</span></h2>
         <div className="actions contact-actions">
-          <a className="btn btn-email" href={gmailComposeUrl(site.email, "Hei Khalid!")}>
-            <span>Send e-post</span>
-            <small>{site.email}</small>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <CopyEmail email={site.email} />
+          <div className="contact-mailbox">
+            <a className="btn btn-email" href={gmailComposeUrl(site.email, "Hei Khalid!")}>
+              <span>Send e-post</span>
+              <small>{site.email}</small>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <CopyEmail email={site.email} className="copy-email-inset" />
+          </div>
           <ExternalLink className="btn btn-outline" href={site.linkedin}>LinkedIn ↗</ExternalLink>
           <ExternalLink className="btn btn-outline" href={site.github}>GitHub ↗</ExternalLink>
         </div>
