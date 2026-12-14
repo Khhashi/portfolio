@@ -1,14 +1,32 @@
-.contact { padding: clamp(64px, 9vw, 112px) 0 32px; border-top: 1px solid var(--color-line); }
-.open { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--color-card); font-weight: 600; font-size: 14px; }
-.open i { width: 9px; height: 9px; border-radius: 50%; background: #2fbf63; }
-.contact h2 { font-size: clamp(44px, 8vw, 104px); margin: 20px 0 32px; max-width: 11em; }
+.contact { padding: clamp(64px, 9vw, 112px) 0 28px; border-top: 1px solid var(--color-line); background: linear-gradient(180deg, rgba(244, 238, 229, .54), rgba(255, 250, 243, 0)); overflow: hidden; }
+.open { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px; background: #e9f2e7; color: #426742; font-weight: 650; font-size: 14px; }
+.open i { width: 9px; height: 9px; border-radius: 50%; background: #5a9b61; box-shadow: 0 0 0 4px rgba(90, 155, 97, .13); }
+.contact h2 { font-size: clamp(42px, 8vw, 100px); margin: 20px 0 30px; max-width: 11em; }
 .contact h2 span { color: var(--color-coral-text); }
-.copy-email { gap: 12px; font: inherit; font-weight: 600; cursor: pointer; }
-.copy-email svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--color-ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; opacity: 0; transition: 0.3s; z-index: 60; pointer-events: none; margin: 0; }
+.contact-actions { align-items: center; gap: 10px; }
+.contact-actions .btn { min-height: 48px; }
+.contact-actions .btn-email { display: inline-flex; gap: 9px; text-decoration: none; }
+.btn-email small { font-size: 13px; font-weight: 500; opacity: .8; }
+.copy-email { gap: 9px; font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+.copy-email svg { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--color-ink); color: #fff; padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity 240ms ease, transform 240ms ease; z-index: 60; pointer-events: none; margin: 0; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-.big-name { font: 800 clamp(64px, 15.5vw, 230px)/0.9 var(--font-display); letter-spacing: -0.05em; margin: clamp(56px, 8vw, 96px) 0 0; white-space: nowrap; }
+.big-name { font: 800 clamp(64px, 15.5vw, 220px)/0.92 var(--font-display); letter-spacing: -0.065em; margin: clamp(56px, 8vw, 96px) 0 0; white-space: nowrap; color: var(--color-blue); }
 .big-name i { font-style: normal; color: var(--color-coral); }
-.contact footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: clamp(56px, 8vw, 96px); padding-top: 24px; border-top: 1px solid var(--color-line); font-size: 14px; }
-.contact footer div { display: flex; gap: 20px; }
-.contact footer a { color: inherit; text-decoration: underline; }
+.contact footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-top: clamp(48px, 7vw, 82px); padding-top: 22px; border-top: 1px solid var(--color-line); font-size: 14px; color: var(--color-mut); }
+.contact footer div { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.contact footer a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .contact { padding-top: 60px; }
+  .contact h2 { font-size: clamp(40px, 11vw, 58px); }
+  .contact-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .contact-actions .btn-email { grid-column: 1 / -1; justify-content: space-between; }
+  .contact-actions .copy-email { grid-column: 1 / -1; }
+  .copy-email { justify-content: center; }
+  .big-name { white-space: normal; overflow-wrap: anywhere; font-size: clamp(48px, 15vw, 88px); line-height: 1; margin-top: 54px; }
+  .contact footer { margin-top: 50px; }
+}
+@media (max-width: 360px) {
+  .btn-email small { font-size: 11px; }
+  .contact-actions .btn { padding-inline: 13px; }
+}

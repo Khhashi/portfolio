@@ -23,8 +23,11 @@ export function Hero() {
             universell utforming fra første commit.
           </p>
           <div className="actions fade">
-            <a className="btn" href="#prosjekter">Se prosjektene ↓</a>
+            <a className="btn" href="#prosjekter">Se prosjektene <span aria-hidden="true">↓</span></a>
             <a className="btn btn-outline" href="#kontakt">Ta kontakt</a>
+            <a className="btn btn-cv" href={asset("/cv/khalid-hashi-cv.pdf")} download="Khalid-Hashi-CV.pdf">
+              Last ned CV <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
         <div className="collage" data-collage>
@@ -40,9 +43,7 @@ export function Hero() {
                 <defs>
                   <path id="ring" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0" />
                 </defs>
-                <text>
-                  <textPath href="#ring">ÅPEN FOR JOBB · FULLSTACK · OSLO ·</textPath>
-                </text>
+                <text><textPath href="#ring">ÅPEN FOR JOBB · FULLSTACK · OSLO ·</textPath></text>
               </svg>
               <span />
             </div>

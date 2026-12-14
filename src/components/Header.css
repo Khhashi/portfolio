@@ -1,7 +1,12 @@
-.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-line); }
-.site-header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-.logo { font: 800 22px var(--font-display); text-decoration: none; color: inherit; }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(255, 250, 243, 0.88); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(233, 223, 210, 0.85); }
+.site-header .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+.logo { font: 800 24px var(--font-display); text-decoration: none; color: inherit; letter-spacing: -0.06em; }
 .logo b { color: var(--color-coral); }
-.site-header nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--color-card); }
-.site-header nav a { text-decoration: none; color: inherit; font-weight: 500; padding: 8px clamp(10px, 1.6vw, 18px); border-radius: 999px; }
-.site-header nav a:hover { color: var(--color-blue); }
+.site-header nav { display: flex; gap: 3px; padding: 4px; border-radius: 999px; background: rgba(244, 238, 229, 0.9); }
+.site-header nav a { text-decoration: none; color: inherit; font-weight: 600; font-size: 14px; padding: 8px clamp(11px, 1.6vw, 18px); border-radius: 999px; }
+.site-header nav a:hover { color: var(--color-blue); background: #fffaf3; }
+@media (max-width: 480px) {
+  .site-header .wrap { height: 62px; }
+  .site-header nav { gap: 0; padding: 3px; }
+  .site-header nav a { padding: 8px 10px; font-size: 12px; }
+}
