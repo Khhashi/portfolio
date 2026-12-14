@@ -31,7 +31,7 @@ export function Hero() {
           {collage.map((image) => (
             <div key={image.src} className="layer" style={{ "--d": image.depth } as React.CSSProperties}>
               {/* eslint-disable-next-line @next/next/no-img-element -- statisk eksport, bildene er allerede optimalisert */}
-              <img className={`${image.className}${image.phone ? " phone" : ""}`} src={asset(image.src)} alt={image.alt} />
+              <img className={`${image.className}${image.phone ? " phone" : ""}`} src={asset(image.src)} alt={image.alt} width={image.width} height={image.height} />
             </div>
           ))}
           <div className="layer" style={{ "--d": 30 } as React.CSSProperties}>
