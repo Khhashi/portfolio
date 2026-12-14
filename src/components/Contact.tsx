@@ -13,7 +13,7 @@ export function Contact() {
         <h2 id="kontakt-tittel">La oss lage noe <span>sammen.</span></h2>
         <div className="actions contact-actions">
           <div className="contact-mailbox">
-            <a className="btn btn-email" href={gmailComposeUrl(site.email, "Hei Khalid!")}>
+            <a className="btn btn-email" href={gmailComposeUrl(site.email, "Hei Khalid!")} target="_blank" rel="noopener noreferrer">
               <span>Send e-post</span>
               <small>{site.email}</small>
               <span aria-hidden="true">↗</span>
