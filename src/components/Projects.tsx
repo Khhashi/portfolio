@@ -73,7 +73,7 @@ export function Projects() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="prosjekter-tittel">Utvalgte prosjekter</h2>
-          <p>Tre ferdige nettsider og mine bidrag til åpen kildekode hos Digdir. Trykk på en forhåndsvisning for å åpne demoen.</p>
+          <p>Tre ferdige nettsider og mine bidrag til åpen kildekode hos Digitaliseringsdirektoratet (Digdir). Trykk på en forhåndsvisning for å åpne demoen.</p>
         </div>
         {projects.map((project, i) => (
           <Card key={project.slug} project={project} reverse={i % 2 === 1} />

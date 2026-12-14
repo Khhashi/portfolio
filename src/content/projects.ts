@@ -74,7 +74,7 @@ export const projects: Project[] = [
   {
     slug: "einnsyn",
     name: "eInnsyn",
-    kind: "Åpen kildekode · Digdir",
+    kind: "Åpen kildekode · Digitaliseringsdirektoratet (Digdir)",
     logo: "/logos/einnsyn.svg",
     description:
       "eInnsyn er Digitaliseringsdirektoratets løsning for å søke i og få innsyn i offentlige dokumenter. Jeg har bidratt med rettelser for sikkerhet og søk i frontend-koden.",
