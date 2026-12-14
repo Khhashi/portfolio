@@ -30,7 +30,7 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className="btn copy-email" onClick={onClick} aria-label={`Kopier e-postadressen ${email}`}>
+      <button type="button" className="btn btn-outline copy-email" onClick={onClick} aria-label={`Kopier e-postadressen ${email}`}>
         <span ref={addressRef}>{email}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {status === "copied" ? (
