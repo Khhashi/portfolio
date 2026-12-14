@@ -1,0 +1,14 @@
+.contact { padding: clamp(64px, 9vw, 112px) 0 32px; border-top: 1px solid var(--color-line); }
+.open { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--color-card); font-weight: 600; font-size: 14px; }
+.open i { width: 9px; height: 9px; border-radius: 50%; background: #2fbf63; }
+.contact h2 { font-size: clamp(44px, 8vw, 104px); margin: 20px 0 32px; max-width: 11em; }
+.contact h2 span { color: var(--color-coral); }
+.copy-email { gap: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.copy-email svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--color-ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; opacity: 0; transition: 0.3s; z-index: 60; pointer-events: none; margin: 0; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.big-name { font: 800 clamp(64px, 15.5vw, 230px)/0.9 var(--font-display); letter-spacing: -0.05em; margin: clamp(56px, 8vw, 96px) 0 0; white-space: nowrap; }
+.big-name i { font-style: normal; color: var(--color-coral); }
+.contact footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: clamp(56px, 8vw, 96px); padding-top: 24px; border-top: 1px solid var(--color-line); font-size: 14px; }
+.contact footer div { display: flex; gap: 20px; }
+.contact footer a { color: inherit; text-decoration: underline; }
