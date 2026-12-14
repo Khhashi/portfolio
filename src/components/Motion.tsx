@@ -34,7 +34,7 @@ export function Motion() {
   // Innhold som glir inn, og bildet som spinner når det kommer til syne.
   useEffect(() => {
     if (reduced || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const targets = document.querySelectorAll(".project, .section-head, .about-grid > *, .contact h2, .portrait img");
+    const targets = document.querySelectorAll(".project, .section-head, .about-grid > *, .contact h2");
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -51,27 +51,14 @@ export function Motion() {
     return () => observer.disconnect();
   }, [reduced]);
 
-  // Peker, magnetiske knapper og parallakse. Bare med mus.
+  // Magnetiske knapper og parallakse. Bare med mus.
   useEffect(() => {
     if (reduced || matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(pointer: fine)").matches) return;
-    const ring = document.getElementById("ring");
     const collage = document.querySelector<HTMLElement>("[data-collage]");
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, frame = 0;
 
     const onMove = (e: MouseEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      document.body.classList.add("has-ring");
-      collage?.style.setProperty("--mx", centerOffset(x, innerWidth).toFixed(3));
-      collage?.style.setProperty("--my", centerOffset(y, innerHeight).toFixed(3));
-      const target = (e.target as Element).closest("a, button");
-      ring?.classList.toggle("over-link", Boolean(target));
-    };
-    const loop = () => {
-      rx += (x - rx) * 0.32;
-      ry += (y - ry) * 0.32;
-      ring?.style.setProperty("transform", `translate(${rx}px, ${ry}px) translate(-50%, -50%)`);
-      frame = requestAnimationFrame(loop);
+      collage?.style.setProperty("--mx", centerOffset(e.clientX, innerWidth).toFixed(3));
+      collage?.style.setProperty("--my", centerOffset(e.clientY, innerHeight).toFixed(3));
     };
     const buttons = [...document.querySelectorAll<HTMLElement>(".btn")];
     const pull = (e: MouseEvent) => {
@@ -85,21 +72,18 @@ export function Motion() {
       b.addEventListener("mousemove", pull);
       b.addEventListener("mouseleave", release);
     });
-    frame = requestAnimationFrame(loop);
     return () => {
       removeEventListener("mousemove", onMove);
       buttons.forEach((b) => {
         b.removeEventListener("mousemove", pull);
         b.removeEventListener("mouseleave", release);
       });
-      cancelAnimationFrame(frame);
     };
   }, [reduced]);
 
   return (
     <>
       <div id="progress" aria-hidden="true" />
-      <div id="ring" aria-hidden="true" />
     </>
   );
 }

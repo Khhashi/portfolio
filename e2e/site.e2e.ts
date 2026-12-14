@@ -62,12 +62,10 @@ test.describe("porteføljen", () => {
   });
 });
 
-test("introen teller til 100 og forsvinner", async ({ page }) => {
+test("siden vises uten intro-nedtelling", async ({ page }) => {
   await page.goto("/");
-  const intro = page.locator(".intro");
-  await expect(intro).toBeVisible();
-  await expect(intro).toContainText("100");
-  await expect(intro).toHaveCount(0, { timeout: 5000 });
+  await expect(page.locator(".intro")).toHaveCount(0);
+  await expect(page.locator("#top")).toBeVisible();
 });
 
 test.describe("med redusert bevegelse", () => {

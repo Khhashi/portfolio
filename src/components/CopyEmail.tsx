@@ -6,7 +6,7 @@ import { copyText } from "@/lib/clipboard";
 type Status = "idle" | "copied" | "failed";
 
 /** Kopierer e-postadressen; e-postlenken ved siden av åpner brukerens e-postprogram. */
-export function CopyEmail({ email }: { email: string }) {
+export function CopyEmail({ email, className = "" }: { email: string; className?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const addressRef = useRef<HTMLSpanElement>(null);
 
@@ -30,7 +30,7 @@ export function CopyEmail({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className="btn btn-outline copy-email" onClick={onClick} aria-label={`Kopier e-postadressen ${email}`}>
+      <button type="button" className={"btn btn-outline copy-email " + className} onClick={onClick} aria-label={`Kopier e-postadressen ${email}`}>
         <span ref={addressRef} aria-hidden="true">{status === "copied" ? "E-post kopiert" : "Kopier e-post"}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {status === "copied" ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <>
