@@ -7,6 +7,8 @@
   --color-mut: #3f4563;
   --color-blue: #2f3bd6;
   --color-coral: #ff7a4d;
+  /* Mørkere korall til tekst, så kontrasten mot hvitt er minst 4:1. */
+  --color-coral-text: #d9531f;
   --color-line: #dfe1f0;
   --color-card: #f3f4fd;
   --font-sans: "Inter Variable", system-ui, sans-serif;

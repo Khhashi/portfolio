@@ -33,7 +33,7 @@ export function Motion() {
 
   // Innhold som glir inn, og bildet som spinner når det kommer til syne.
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const targets = document.querySelectorAll(".project, .section-head, .about-grid > *, .contact h2, .portrait img");
     const observer = new IntersectionObserver(
       (entries) =>
@@ -53,7 +53,7 @@ export function Motion() {
 
   // Peker, magnetiske knapper og parallakse. Bare med mus.
   useEffect(() => {
-    if (reduced || !matchMedia("(pointer: fine)").matches) return;
+    if (reduced || matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(pointer: fine)").matches) return;
     const ring = document.getElementById("ring");
     const collage = document.querySelector<HTMLElement>("[data-collage]");
     let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, frame = 0;
