@@ -57,8 +57,8 @@ export function Motion() {
     const collage = document.querySelector<HTMLElement>("[data-collage]");
 
     const onMove = (e: MouseEvent) => {
-      collage?.style.setProperty("--mx", centerOffset(x, innerWidth).toFixed(3));
-      collage?.style.setProperty("--my", centerOffset(y, innerHeight).toFixed(3));
+      collage?.style.setProperty("--mx", centerOffset(e.clientX, innerWidth).toFixed(3));
+      collage?.style.setProperty("--my", centerOffset(e.clientY, innerHeight).toFixed(3));
     };
     const buttons = [...document.querySelectorAll<HTMLElement>(".btn")];
     const pull = (e: MouseEvent) => {
