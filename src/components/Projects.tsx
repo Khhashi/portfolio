@@ -1,11 +1,12 @@
 import { projects, type Project } from "@/content/projects";
 import { asset } from "@/lib/site";
+import { EinnsynDemo } from "./EinnsynDemo";
 import { ExternalLink } from "./ExternalLink";
+import { PreviewVideo } from "./PreviewVideo";
 import "./Projects.css";
 
 function Card({ project, reverse }: { project: Project; reverse: boolean }) {
   const { preview } = project;
-  const still = preview.poster ?? preview.image;
   return (
     <article className={`project${reverse ? " reverse" : ""}`} aria-labelledby={`p-${project.slug}`}>
       <div className="project-text">
@@ -46,12 +47,21 @@ function Card({ project, reverse }: { project: Project; reverse: boolean }) {
         </div>
       </div>
       <div className="project-preview">
-        {still && (
+        <div className={`duo${preview.phone ? "" : " solo"}`}>
           <ExternalLink className="preview" href={project.demo.href} aria-label={`Åpne ${project.name}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- statisk eksport */}
-            <img src={asset(still)} alt={`Skjermbilde av ${project.name}`} loading="lazy" />
+            {preview.desktop ? (
+              <PreviewVideo src={preview.desktop} poster={preview.poster} label={`Opptak av ${project.name} på stor skjerm`} />
+            ) : (
+              preview.image && <EinnsynDemo image={preview.image} />
+            )}
           </ExternalLink>
-        )}
+          {preview.phone && (
+            <ExternalLink className="preview phone" href={project.demo.href} aria-label={`Åpne ${project.name} (mobil)`}>
+              <PreviewVideo src={preview.phone} label={`Opptak av ${project.name} på mobil`} />
+            </ExternalLink>
+          )}
+        </div>
+        <p className="caption">Trykk for å åpne {project.slug === "einnsyn" ? "eInnsyn" : "demoen"}</p>
       </div>
     </article>
   );
