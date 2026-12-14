@@ -1,0 +1,17 @@
+# Avhengigheter
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Tester
+coverage/
+playwright-report/
+test-results/
+
+# Miljø og system
+.env*
+.DS_Store
+*.log
