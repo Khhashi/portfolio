@@ -1,62 +1,67 @@
 @import "tailwindcss";
 
-/* Fargene på siden. Bruk disse i stedet for egne verdier. */
 @theme {
-  --color-bg: #ffffff;
-  --color-ink: #111633;
-  --color-mut: #3f4563;
-  --color-blue: #2f3bd6;
-  --color-coral: #ff7a4d;
-  /* Mørkere korall til tekst, så kontrasten mot hvitt er minst 4:1. */
-  --color-coral-text: #d9531f;
-  --color-line: #dfe1f0;
-  --color-card: #f3f4fd;
+  --color-bg: #fffaf3;
+  --color-ink: #292642;
+  --color-mut: #68647a;
+  --color-blue: #4e63bd;
+  --color-coral: #e8795d;
+  --color-coral-text: #b94d38;
+  --color-line: #e9dfd2;
+  --color-card: #f4eee5;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
 }
 
-:root {
-  color-scheme: light;
-}
+:root { color-scheme: light; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 88px;
   overflow-x: clip;
 }
 
 body {
-  background: var(--color-bg);
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 8% 2%, rgba(232, 121, 93, 0.10), transparent 32rem),
+    var(--color-bg);
   color: var(--color-ink);
-  font: 17.5px/1.7 var(--font-sans);
+  font: 17px/1.7 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-/* Innholdsbredde som alle seksjonene bruker. */
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+a, button { -webkit-tap-highlight-color: transparent; }
+a { transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 220ms ease; }
+button { font: inherit; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
 
 :focus-visible {
   outline: 3px solid var(--color-coral);
-  outline-offset: 3px;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  body { font-size: 16px; line-height: 1.65; }
+  html { scroll-padding-top: 74px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 }

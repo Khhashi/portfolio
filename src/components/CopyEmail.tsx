@@ -5,7 +5,7 @@ import { copyText } from "@/lib/clipboard";
 
 type Status = "idle" | "copied" | "failed";
 
-/** Knapp som viser e-postadressen og kopierer den. Hvis kopiering ikke går, merkes adressen. */
+/** Kopierer e-postadressen; e-postlenken ved siden av åpner brukerens e-postprogram. */
 export function CopyEmail({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const addressRef = useRef<HTMLSpanElement>(null);
@@ -31,16 +31,12 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <>
       <button type="button" className="btn btn-outline copy-email" onClick={onClick} aria-label={`Kopier e-postadressen ${email}`}>
-        <span ref={addressRef}>{email}</span>
+        <span ref={addressRef} aria-hidden="true">{status === "copied" ? "E-post kopiert" : "Kopier e-post"}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          {status === "copied" ? (
-            <path d="M5 12.5l4.5 4.5L19 7.5" />
-          ) : (
-            <>
-              <rect x="9" y="9" width="11" height="11" rx="2.5" />
-              <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" />
-            </>
-          )}
+          {status === "copied" ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <>
+            <rect x="9" y="9" width="11" height="11" rx="2.5" />
+            <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" />
+          </>}
         </svg>
       </button>
       <p className={`toast${status === "idle" ? "" : " on"}`} role="status" aria-live="polite">
