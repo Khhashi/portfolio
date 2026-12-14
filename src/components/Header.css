@@ -1,0 +1,8 @@
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, #fff 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--color-line); }
+.site-header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.logo { font: 800 22px var(--font-display); text-decoration: none; color: inherit; }
+.logo b { color: var(--color-coral); }
+.site-header nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--color-card); }
+.site-header nav a { text-decoration: none; color: inherit; font-weight: 500; padding: 8px clamp(10px, 1.6vw, 18px); border-radius: 999px; }
+.site-header nav a:hover { color: var(--color-blue); }
