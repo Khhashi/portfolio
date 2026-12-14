@@ -47,6 +47,8 @@ jobs:
 
       - name: Build site
         run: npm run build
+        env:
+          PAGES_BASE_PATH: /portfolio
 
   # Den ferdige siden i en ekte nettleser, på mobil og stor skjerm.
   e2e:
