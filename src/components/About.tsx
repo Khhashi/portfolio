@@ -27,6 +27,9 @@ export function About() {
               <li key={e.degree}>
                 <b>{e.degree}</b>
                 <span>{e.school}</span>
+                <span className="specialization">
+                  Spesialisering: {e.specialization}
+                </span>
                 <i>
                   {e.from}–{e.to}
                 </i>
