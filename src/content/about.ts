@@ -1,5 +1,7 @@
 export const aboutText = [
-  "Fullstack-utvikler med mastergrad i informasjonsteknologi fra Høyskolen Kristiania, med spesialisering i programmering og dataanalyse. Bidrar til den nye eInnsyn-løsningen hos Digitaliseringsdirektoratet (Digdir) og bygger egne prosjekter med React, TypeScript og C#/.NET. Jeg deler kunnskap, gir og tar imot tilbakemeldinger i code review, og ønsker å ta ansvar for løsninger fra idé til drift.",
+  "Jeg er en sulten utvikler som er motivert for å lære og utvikle meg videre. Jeg liker å prøve meg fram, sparre med andre og jobbe sammen fram til vi finner en løsning som fungerer.",
+  "Jeg ønsker å bidra gjennom hele utviklingsløpet – fra idé og arkitektur til koding, testing, produksjon og drift – og følge opp løsningene i dialog med kundene. Målet er å ta ansvar og bidra bredt, ikke bare sitte i et juniorhjørne og lage knapper.",
+  "Jeg har bachelor- og mastergrad i informasjonsteknologi fra Høyskolen Kristiania, med spesialisering i programmering og dataanalyse.",
 ];
 
 export type Education = { degree: string; school: string; from: number; to: number };
