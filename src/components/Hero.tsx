@@ -9,17 +9,16 @@ export function Hero() {
         <div>
           <p className="hi fade">Hei, jeg er Khalid.</p>
           <h1>
-            Jeg lager nettsider folk faktisk{" "}
+            Nysgjerrig på teknologi.{" "}Sulten på{" "}
             <em>
-              liker
+              utvikling.
               <svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 14C40 4 90 2 197 9" />
               </svg>
-            </em>{" "}
-            å bruke.
+            </em>
           </h1>
           <p className="lead fade">
-            Fullstack-utvikler i Oslo. Jeg lager brukervennlige løsninger.
+            Fullstack-utvikler med et ønske om å lære, utfordre meg selv og bygge løsninger som gjør en forskjell.
           </p>
           <div className="actions fade">
             <a className="btn" href="#prosjekter">Se prosjektene <span aria-hidden="true">↓</span></a>
