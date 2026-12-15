@@ -7,7 +7,7 @@ test.describe("porteføljen", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("nettsider folk faktisk");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Nysgjerrig på teknologi. Sulten på utvikling.");
     await expect(page.getByRole("heading", { name: "Utvalgte prosjekter" })).toBeVisible();
     expect(errors).toEqual([]);
   });
