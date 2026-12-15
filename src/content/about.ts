@@ -1,7 +1,5 @@
 export const aboutText = [
-  "Jeg er fullstack-utvikler i Oslo. Jeg har bachelor og master i IT fra Høyskolen Kristiania, med fokus på programmering og dataanalyse.",
-  "Jeg liker å lage hele løsningen, fra databasen til knappen du trykker på. Jeg deler gjerne det jeg kan, og lærer gjerne av andre.",
-  "Prosjektene mine er testet, sikre og dokumentert. Jeg bidrar også til åpen kildekode hos Digitaliseringsdirektoratet (Digdir).",
+  "Fullstack-utvikler med mastergrad i informasjonsteknologi fra Høyskolen Kristiania. Bidrar til den nye eInnsyn-løsningen hos Digitaliseringsdirektoratet (Digdir) og bygger egne prosjekter med React, TypeScript og C#/.NET. Jeg deler kunnskap, gir og tar imot tilbakemeldinger i code review, og ønsker å ta ansvar for løsninger fra idé til drift.",
 ];
 
 export type Education = { degree: string; school: string; from: number; to: number };
