@@ -1,6 +1,8 @@
 .project-carousel { max-width: 940px; margin: clamp(46px, 7vw, 78px) auto 0; }
 .project-carousel.is-visible { animation: carousel-arrive 620ms cubic-bezier(.2,.8,.2,1) forwards; }
-.project-carousel-heading { display: flex; align-items: center; justify-content: flex-end; margin-bottom: 12px; }
+.project-carousel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.project-carousel-heading h3 { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 clamp(20px, 2.4vw, 26px)/1.1 var(--font-display); letter-spacing: -.03em; }
+.project-carousel-heading h3 i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-coral); box-shadow: 0 0 0 5px rgba(224,122,95,.18); }
 .project-carousel-controls { display: flex; align-items: center; gap: 12px; }
 .project-carousel-controls button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--color-line); color: var(--color-ink); background: #fff; font-size: 20px; cursor: pointer; transition: transform 180ms ease, background-color 180ms ease, color 180ms ease; }
 .project-carousel-controls button:hover { transform: translateY(-2px); background: var(--color-ink); color: #fff; }
@@ -20,6 +22,7 @@
 .project-carousel-card.is-incoming-left { animation: carousel-enter-left 680ms cubic-bezier(.2,.8,.2,1) both; }
 .project-carousel-image { position: relative; align-self: stretch; min-height: 0; overflow: hidden; border-radius: 16px; background: var(--color-card); }
 .project-carousel-image img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top center; }
+.project-carousel-image img.project-carousel-logo { width: 42%; max-width: 150px; height: auto; margin: auto; position: absolute; inset: 0; object-fit: contain; }
 .project-carousel-image > span { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; border-radius: 999px; background: rgba(255,250,243,.93); color: var(--color-ink); font-size: 11px; font-weight: 650; }
 .project-carousel-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .project-carousel-title { display: flex; align-items: center; gap: 12px; min-height: 52px; }
@@ -47,6 +50,8 @@
   .project-carousel-controls .project-carousel-pause { width: 34px; height: 34px; }
   .project-carousel-card { grid-template-columns: 1fr; gap: 16px; height: auto; min-height: 0; padding: 13px; }
   .project-carousel-image, .project-carousel-image img { min-height: 0; height: auto; aspect-ratio: 16 / 9; }
+  .project-carousel-image img.project-carousel-logo { width: 30%; aspect-ratio: 1; }
+  .project-carousel-heading h3 { font-size: 19px; }
   .project-carousel-copy { padding: 0 4px 4px; }
   .project-carousel-title h4 { font-size: 27px; }
   .project-carousel-copy > p { min-height: 4.5em; margin: 10px 0 12px; -webkit-line-clamp: 3; }

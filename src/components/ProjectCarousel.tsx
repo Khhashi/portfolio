@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { projects } from "@/content/projects";
+import { upcoming as projects } from "@/content/upcoming";
 import { asset } from "@/lib/site";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ExternalLink } from "./ExternalLink";
@@ -11,14 +11,17 @@ type CarouselProject = (typeof projects)[number];
 type Direction = "next" | "previous";
 
 function ProjectCard({ project, className }: { project: CarouselProject; className: string }) {
-  const image = project.preview.poster ?? project.preview.image ?? project.logo;
-
   return (
     <article className={"project-carousel-card " + className}>
-      <div className="project-carousel-image">
-        {/* eslint-disable-next-line @next/next/no-img-element -- static project preview */}
-        <img src={asset(image)} alt={"Forhåndsvisning av " + project.name} />
-        <span>{project.kind}</span>
+      <div className="project-carousel-image" style={{ background: project.color }}>
+        {project.image ? (
+          // eslint-disable-next-line @next/next/no-img-element -- static project preview
+          <img src={asset(project.image)} alt={"Skjermbilde av " + project.name} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element -- static project logo
+          <img className="project-carousel-logo" src={asset(project.logo)} alt="" />
+        )}
+        <span>{project.status}</span>
       </div>
       <div className="project-carousel-copy">
         <div className="project-carousel-title">
@@ -28,11 +31,12 @@ function ProjectCard({ project, className }: { project: CarouselProject; classNa
         </div>
         <p>{project.description}</p>
         <div className="project-carousel-tech" aria-label="Teknologier">
-          {project.tech.slice(0, 3).map((technology) => <span key={technology}>{technology}</span>)}
+          {project.tech.map((technology) => <span key={technology}>{technology}</span>)}
         </div>
         <div className="project-carousel-links">
-          <ExternalLink className="btn" href={project.demo.href}>{project.demo.label} ↗</ExternalLink>
-          <ExternalLink className="btn btn-outline" href={project.code.href}>{project.code.label}</ExternalLink>
+          {project.links.map((link) => (
+            <ExternalLink key={link.href} className={link.primary ? "btn" : "btn btn-outline"} href={link.href}>{link.label}</ExternalLink>
+          ))}
         </div>
       </div>
     </article>
@@ -111,8 +115,9 @@ export function ProjectCarousel() {
   const incomingClass = direction === "next" ? "is-incoming-right" : "is-incoming-left";
 
   return (
-    <section className={"project-carousel" + (isVisible ? " is-visible" : "")} aria-label="Prosjekter" ref={sectionRef}>
+    <section className={"project-carousel" + (isVisible ? " is-visible" : "")} aria-labelledby="under-utvikling-tittel" ref={sectionRef}>
       <div className="project-carousel-heading">
+        <h3 id="under-utvikling-tittel"><i aria-hidden="true" />Under utvikling</h3>
         <div className="project-carousel-controls" aria-label="Bla mellom prosjektene">
           <button type="button" onClick={() => move(-1)} aria-label="Forrige prosjekt">←</button>
           <span>{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
