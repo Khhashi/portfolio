@@ -2,17 +2,17 @@
 .project-carousel.is-visible { animation: carousel-arrive 620ms cubic-bezier(.2,.8,.2,1) forwards; }
 .project-carousel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
 .project-carousel-heading h3 { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 clamp(20px, 2.4vw, 26px)/1.1 var(--font-display); letter-spacing: -.03em; }
-.project-carousel-heading h3 i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-coral); box-shadow: 0 0 0 5px rgba(224,122,95,.18); }
+.project-carousel-heading h3 i { width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 5px rgba(47,107,255,.16); }
 .project-carousel-controls { display: flex; align-items: center; gap: 12px; }
 .project-carousel-controls button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--color-line); color: var(--color-ink); background: #fff; font-size: 20px; cursor: pointer; transition: transform 180ms ease, background-color 180ms ease, color 180ms ease; }
-.project-carousel-controls button:hover { transform: translateY(-2px); background: var(--color-ink); color: #fff; }
-.project-carousel-controls button:focus-visible { outline: 3px solid var(--color-coral); outline-offset: 3px; }
+.project-carousel-controls button:hover { transform: translateY(-2px); background: var(--color-accent-text); border-color: var(--color-accent-text); color: #fff; }
+.project-carousel-controls button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .project-carousel-controls span { color: var(--color-mut); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.project-carousel-controls i { color: var(--color-coral); font-style: normal; padding-inline: 3px; }
+.project-carousel-controls i { color: var(--color-accent); font-style: normal; padding-inline: 3px; }
 .project-carousel-controls .project-carousel-pause { width: 36px; height: 36px; font-size: 14px; }
 .project-carousel-stage { overflow: hidden; border-radius: 24px; touch-action: pan-y; }
 .project-carousel-track { display: grid; grid-template-columns: minmax(0, 1fr); }
-.project-carousel-card { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(20px, 3.2vw, 36px); height: 370px; min-height: 0; padding: clamp(16px, 2.5vw, 26px); border: 1px solid var(--color-line); border-radius: 24px; background: rgba(255,255,255,.82); box-shadow: 0 22px 55px -38px rgba(41,38,66,.35); }
+.project-carousel-card { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(20px, 3.2vw, 36px); height: 370px; min-height: 0; padding: clamp(16px, 2.5vw, 26px); border: 1px solid var(--color-line); border-radius: 24px; background: #fff; color: var(--color-ink); box-shadow: 0 24px 60px -36px rgba(20,20,40,.25); }
 .project-carousel-card.is-current { position: relative; }
 .project-carousel-card.is-outgoing-left, .project-carousel-card.is-outgoing-right { z-index: 1; pointer-events: none; }
 .project-carousel-card.is-incoming-left, .project-carousel-card.is-incoming-right { z-index: 2; }
@@ -23,7 +23,7 @@
 .project-carousel-image { position: relative; align-self: stretch; min-height: 0; overflow: hidden; border-radius: 16px; background: var(--color-card); }
 .project-carousel-image img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top center; }
 .project-carousel-image img.project-carousel-logo { width: 42%; max-width: 150px; height: auto; margin: auto; position: absolute; inset: 0; object-fit: contain; }
-.project-carousel-image > span { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; border-radius: 999px; background: rgba(255,250,243,.93); color: var(--color-ink); font-size: 11px; font-weight: 650; }
+.project-carousel-image > span { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--color-ink); font-size: 11px; font-weight: 650; }
 .project-carousel-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .project-carousel-title { display: flex; align-items: center; gap: 12px; min-height: 52px; }
 .project-carousel-title img { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 13px; object-fit: contain; }
@@ -33,11 +33,10 @@
 .project-carousel-tech span { align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: var(--color-card); font-size: 11px; font-weight: 650; }
 .project-carousel-links { display: flex; gap: 9px; margin-top: auto; flex-wrap: wrap; }
 .project-carousel-links .btn { min-height: 42px; padding-inline: 15px; font-size: 13px; }
-.project-carousel-links .btn-outline:hover { color: #fff; }
 .project-carousel-dots { display: flex; justify-content: center; gap: 8px; padding-top: 16px; }
-.project-carousel-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: #d4d0d9; cursor: pointer; transition: width 220ms ease, background-color 220ms ease; }
-.project-carousel-dots button.active { width: 25px; background: var(--color-coral); }
-.project-carousel-dots button:focus-visible { outline: 3px solid var(--color-coral); outline-offset: 4px; }
+.project-carousel-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--color-line); cursor: pointer; transition: width 220ms ease, background-color 220ms ease; }
+.project-carousel-dots button.active { width: 25px; background: var(--color-accent); }
+.project-carousel-dots button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 @keyframes carousel-arrive { to { opacity: 1; transform: translateY(0); } }
 @keyframes carousel-exit-left { to { opacity: 0; transform: translateX(-100%); } }
 @keyframes carousel-enter-right { from { opacity: 0; transform: translateX(100%); } to { opacity: 1; transform: translateX(0); } }
