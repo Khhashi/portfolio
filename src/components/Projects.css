@@ -12,9 +12,9 @@
 .project p { color: var(--color-mut); margin: 0 0 20px; max-width: 34em; }
 .project ul { margin: 0 0 24px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .project li { position: relative; padding-left: 22px; }
-.project li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-coral); }
+.project li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
 .project li a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
-.project li a:hover { color: var(--color-coral-text); }
+.project li a:hover { color: var(--color-accent-text); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
 .tags span { font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: var(--color-card); }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(82px, 22%); gap: clamp(10px, 1.6vw, 18px); align-items: center; }
@@ -27,7 +27,7 @@
 .einnsyn-demo { position: absolute; inset: 0; container-type: inline-size; }
 .einnsyn-demo .typed { position: absolute; left: 17.6%; top: 29.5%; font: 500 2.3cqw var(--font-sans); color: #1e2b3c; background: #fff; padding: 0 .3em; }
 .einnsyn-demo .pointer { position: absolute; width: 3%; min-width: 12px; transition: left 1s cubic-bezier(.6,0,.3,1), top 1s cubic-bezier(.6,0,.3,1); fill: #fff; stroke: var(--color-ink); stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
-.einnsyn-demo .ripple { position: absolute; width: 4.5%; aspect-ratio: 1; border-radius: 50%; background: rgba(232, 121, 93, .45); transform: translate(-50%,-50%) scale(0); animation: ripple .55s ease-out; }
+.einnsyn-demo .ripple { position: absolute; width: 4.5%; aspect-ratio: 1; border-radius: 50%; background: rgba(47, 107, 255, .4); transform: translate(-50%,-50%) scale(0); animation: ripple .55s ease-out; }
 @keyframes ripple { from { transform: translate(-50%,-50%) scale(.2); opacity: 1; } to { transform: translate(-50%,-50%) scale(1.6); opacity: 0; } }
 @media (max-width: 860px) {
   .project { grid-template-columns: 1fr; gap: 24px; }

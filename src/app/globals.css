@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fffaf3;
-  --color-ink: #292642;
-  --color-mut: #68647a;
-  --color-blue: #4e63bd;
-  --color-coral: #e8795d;
-  --color-coral-text: #b94d38;
-  --color-line: #e9dfd2;
-  --color-card: #f4eee5;
+  --color-bg: #ffffff;
+  --color-ink: #0f1218;
+  --color-mut: #5b6170;
+  --color-accent: #2f6bff;
+  --color-accent-text: #1f55e0;
+  --color-line: #e8eaf0;
+  --color-card: #f4f6fa;
+  --color-tint: #eef3ff;
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
 }
@@ -24,7 +24,8 @@ html {
 body {
   min-width: 320px;
   background:
-    radial-gradient(ellipse at 8% 2%, rgba(232, 121, 93, 0.10), transparent 32rem),
+    radial-gradient(ellipse at 8% 2%, rgba(47, 107, 255, 0.10), transparent 34rem),
+    radial-gradient(ellipse at 95% 30%, rgba(120, 200, 255, 0.10), transparent 30rem),
     var(--color-bg);
   color: var(--color-ink);
   font: 17px/1.7 var(--font-sans);
@@ -47,7 +48,7 @@ button { font: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
 
 :focus-visible {
-  outline: 3px solid var(--color-coral);
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 

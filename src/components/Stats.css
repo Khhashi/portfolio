@@ -1,8 +1,6 @@
 .stats { padding: clamp(64px, 8vw, 100px) 0 0; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.stat { padding: clamp(22px, 3vw, 34px); border-radius: 24px; background: var(--color-card); }
-.stat b { display: block; font: 800 clamp(38px, 4.4vw, 60px)/1 var(--font-display); color: var(--color-blue); letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.stat b small { font-size: 0.5em; margin-left: 0.12em; vertical-align: 0.35em; color: var(--color-coral-text); }
-.stat:nth-child(2) b { color: var(--color-coral-text); }
-.stat:nth-child(2) b small { color: var(--color-blue); }
+.stat { padding: clamp(22px, 3vw, 34px); border-radius: 24px; background: #fff; border: 1px solid var(--color-line); }
+.stat b { display: block; font: 800 clamp(38px, 4.4vw, 60px)/1 var(--font-display); color: var(--color-ink); letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat b small { font-size: 0.5em; margin-left: 0.12em; vertical-align: 0.35em; color: var(--color-accent-text); }
 .stat div > span { display: block; margin-top: 12px; color: var(--color-mut); font-size: 16px; }
