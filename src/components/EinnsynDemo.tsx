@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/hooks/useLanguage";
 import { useEffect, useRef, useState } from "react";
 import { einnsynSteps } from "@/content/einnsyn";
 import { useInView } from "@/hooks/useInView";
@@ -10,6 +11,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Skjermbilde av eInnsyn der en peker søker etter «postjournal». */
 export function EinnsynDemo({ image }: { image: string }) {
+  const { t } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const reduced = useReducedMotion();
@@ -47,7 +49,7 @@ export function EinnsynDemo({ image }: { image: string }) {
   return (
     <div ref={ref} className="einnsyn-demo">
       {/* eslint-disable-next-line @next/next/no-img-element -- statisk eksport */}
-      <img src={asset(image)} alt="Forsiden til eInnsyn med søkefeltet" loading="lazy" />
+      <img src={asset(image)} alt={t("Forsiden til eInnsyn med søkefeltet")} loading="lazy" />
       {typed && <span className="typed">{typed}</span>}
       <span key={click} className="ripple" style={{ left: `${pos.x + 0.5}%`, top: `${pos.y + 0.8}%` }} aria-hidden="true" />
       <svg className="pointer" style={{ left: `${pos.x}%`, top: `${pos.y}%` }} viewBox="0 0 24 24" aria-hidden="true">

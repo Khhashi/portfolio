@@ -78,3 +78,25 @@ test.describe("med redusert bevegelse", () => {
     await expect(page.getByRole("heading", { name: "Litt om meg" })).toBeAttached();
   });
 });
+
+test("bytter hele porteføljen til engelsk og husker valget ved oppdatering", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Curious about technology. Eager to grow.");
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Featured projects" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Education" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "In development" })).toBeAttached();
+  await expect(page.getByRole("button", { name: /Copy email address/ })).toBeAttached();
+  await expect(page.getByRole("link", { name: "Open Nordly", exact: true })).toHaveAttribute("href", /ordermanager/);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Norsk", exact: true })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "Norsk", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "no");
+  await expect(page.getByRole("heading", { name: "Utvalgte prosjekter" })).toBeAttached();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "English", exact: true })).toBeVisible();
+});

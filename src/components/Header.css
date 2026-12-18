@@ -10,3 +10,11 @@
   .site-header nav { gap: 0; padding: 3px; }
   .site-header nav a { padding: 8px 10px; font-size: 12px; }
 }
+
+.header-actions { display: flex; align-items: center; gap: clamp(6px, 1.5vw, 16px); }
+.language-switch { cursor: pointer; border: 1px solid var(--color-line); background: #fff; border-radius: 999px; padding: 8px 12px; font-weight: 700; font-size: 13px; color: var(--color-ink); line-height: 1.4; }
+.language-switch:hover { color: var(--color-accent-text); background: var(--color-card); }
+@media (max-width: 480px) {
+  .language-switch { padding: 8px; font-size: 12px; }
+  .site-header nav a { padding-inline: clamp(6px, 2vw, 10px); white-space: nowrap; }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/hooks/useLanguage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { upcoming as projects } from "@/content/upcoming";
 import { asset } from "@/lib/site";
@@ -11,17 +12,18 @@ type CarouselProject = (typeof projects)[number];
 type Direction = "next" | "previous";
 
 function ProjectCard({ project, className }: { project: CarouselProject; className: string }) {
+  const { t } = useLanguage();
   return (
     <article className={"project-carousel-card " + className}>
       <div className="project-carousel-image" style={{ background: project.color }}>
         {project.image ? (
           // eslint-disable-next-line @next/next/no-img-element -- static project preview
-          <img src={asset(project.image)} alt={"Skjermbilde av " + project.name} />
+          <img src={asset(project.image)} alt={t("Skjermbilde av") + " " + project.name} />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element -- static project logo
           <img className="project-carousel-logo" src={asset(project.logo)} alt="" />
         )}
-        <span>{project.status}</span>
+        <span>{t(project.status)}</span>
       </div>
       <div className="project-carousel-copy">
         <div className="project-carousel-title">
@@ -29,13 +31,13 @@ function ProjectCard({ project, className }: { project: CarouselProject; classNa
           <img src={asset(project.logo)} alt="" width={48} height={48} />
           <h4>{project.name}</h4>
         </div>
-        <p>{project.description}</p>
-        <div className="project-carousel-tech" aria-label="Teknologier">
+        <p>{t(project.description)}</p>
+        <div className="project-carousel-tech" aria-label={t("Teknologier")}>
           {project.tech.map((technology) => <span key={technology}>{technology}</span>)}
         </div>
         <div className="project-carousel-links">
           {project.links.map((link) => (
-            <ExternalLink key={link.href} className={link.primary ? "btn" : "btn btn-outline"} href={link.href}>{link.label}</ExternalLink>
+            <ExternalLink key={link.href} className={link.primary ? "btn" : "btn btn-outline"} href={link.href}>{t(link.label)}</ExternalLink>
           ))}
         </div>
       </div>
@@ -44,6 +46,7 @@ function ProjectCard({ project, className }: { project: CarouselProject; classNa
 }
 
 export function ProjectCarousel() {
+  const { t } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
   const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<Direction | null>(null);
@@ -117,16 +120,16 @@ export function ProjectCarousel() {
   return (
     <section className={"project-carousel" + (isVisible ? " is-visible" : "")} aria-labelledby="under-utvikling-tittel" ref={sectionRef}>
       <div className="project-carousel-heading">
-        <h3 id="under-utvikling-tittel"><i aria-hidden="true" />Under utvikling</h3>
-        <div className="project-carousel-controls" aria-label="Bla mellom prosjektene">
-          <button type="button" onClick={() => move(-1)} aria-label="Forrige prosjekt">←</button>
+        <h3 id="under-utvikling-tittel"><i aria-hidden="true" />{t("Under utvikling")}</h3>
+        <div className="project-carousel-controls" aria-label={t("Bla mellom prosjektene")}>
+          <button type="button" onClick={() => move(-1)} aria-label={t("Forrige prosjekt")}>←</button>
           <span>{String(activeIndex + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
-          <button type="button" onClick={() => move(1)} aria-label="Neste prosjekt">→</button>
+          <button type="button" onClick={() => move(1)} aria-label={t("Neste prosjekt")}>→</button>
           <button
             type="button"
             className="project-carousel-pause"
             onClick={() => setIsPaused((paused) => !paused)}
-            aria-label={isPaused ? "Start automatisk avspilling" : "Sett automatisk avspilling på pause"}
+            aria-label={isPaused ? t("Start automatisk avspilling") : t("Sett automatisk avspilling på pause")}
             aria-pressed={isPaused}
           >
             {isPaused ? "▶" : "Ⅱ"}
@@ -151,13 +154,13 @@ export function ProjectCarousel() {
           <ProjectCard project={projects[activeIndex]} className={direction ? incomingClass : "is-current"} />
         </div>
       </div>
-      <div className="project-carousel-dots" aria-label="Velg prosjekt">
+      <div className="project-carousel-dots" aria-label={t("Velg prosjekt")}>
         {projects.map((project, index) => (
           <button
             key={project.slug}
             type="button"
             className={index === activeIndex ? "active" : ""}
-            aria-label={"Vis " + project.name}
+            aria-label={t("Vis") + " " + project.name}
             aria-current={index === activeIndex ? "true" : undefined}
             onClick={() => selectProject(index)}
           />
