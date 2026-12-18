@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/hooks/useLanguage";
 import { useEffect, useRef, useState } from "react";
 import { copyText } from "@/lib/clipboard";
 
@@ -7,6 +8,7 @@ type Status = "idle" | "copied" | "failed";
 
 /** Kopierer e-postadressen; e-postlenken ved siden av åpner brukerens e-postprogram. */
 export function CopyEmail({ email, className = "" }: { email: string; className?: string }) {
+  const { t } = useLanguage();
   const [status, setStatus] = useState<Status>("idle");
   const addressRef = useRef<HTMLSpanElement>(null);
 
@@ -30,8 +32,8 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
 
   return (
     <>
-      <button type="button" className={"btn btn-outline copy-email " + className} onClick={onClick} aria-label={`Kopier e-postadressen ${email}`}>
-        <span ref={addressRef} aria-hidden="true">{status === "copied" ? "E-post kopiert" : "Kopier e-post"}</span>
+      <button type="button" className={"btn btn-outline copy-email " + className} onClick={onClick} aria-label={`${t("Kopier e-postadressen")} ${email}`}>
+        <span ref={addressRef} aria-hidden="true">{status === "copied" ? t("E-post kopiert") : t("Kopier e-post")}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {status === "copied" ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <>
             <rect x="9" y="9" width="11" height="11" rx="2.5" />
@@ -40,8 +42,8 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
         </svg>
       </button>
       <p className={`toast${status === "idle" ? "" : " on"}`} role="status" aria-live="polite">
-        {status === "copied" && "E-postadressen er kopiert"}
-        {status === "failed" && "Adressen er merket. Trykk Ctrl+C eller ⌘+C"}
+        {status === "copied" && t("E-postadressen er kopiert")}
+        {status === "failed" && t("Adressen er merket. Trykk Ctrl+C eller ⌘+C")}
       </p>
     </>
   );

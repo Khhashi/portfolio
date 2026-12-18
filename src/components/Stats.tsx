@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/hooks/useLanguage";
 import { useEffect, useRef, useState } from "react";
 import { stats } from "@/content/stats";
 import { countUpValue, formatNumber } from "@/lib/countUp";
@@ -9,6 +10,7 @@ import "./Stats.css";
 const duration = 1400;
 
 function Counter({ value }: { value: number }) {
+  const { language } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [shown, setShown] = useState(0);
@@ -40,25 +42,26 @@ function Counter({ value }: { value: number }) {
 
   return (
     <b ref={ref}>
-      {formatNumber(shown)}
+      {language === "en" ? shown.toLocaleString("en-GB") : formatNumber(shown)}
       <small>+</small>
     </b>
   );
 }
 
 export function Stats() {
+  const { language, t } = useLanguage();
   return (
-    <section className="stats" aria-label="Tall fra GitHub">
+    <section className="stats" aria-label={t("Tall fra GitHub")}>
       <div className="wrap stats-grid">
         {stats.map((stat) => (
           <div key={stat.label} className="stat">
             {/* Skjermlesere får det ferdige tallet, ikke tellingen. */}
             <span className="sr-only">
-              {formatNumber(stat.value)}+ {stat.label}
+              {language === "en" ? stat.value.toLocaleString("en-GB") : formatNumber(stat.value)}+ {t(stat.label)}
             </span>
             <div aria-hidden="true">
               <Counter value={stat.value} />
-              <span>{stat.label}</span>
+              <span>{t(stat.label)}</span>
             </div>
           </div>
         ))}
